@@ -1,0 +1,14 @@
+# Maven y Java
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Variables de entorno locales (no versionar credenciales)
+.env
+*.env
+!.env.example
+
+# IDEs y sistema operativo
+.idea/
+*.iml
+.vscode/
+.DS_Store
