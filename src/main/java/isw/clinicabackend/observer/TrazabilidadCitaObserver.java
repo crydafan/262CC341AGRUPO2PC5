@@ -14,6 +14,7 @@ public class TrazabilidadCitaObserver implements CitaObserver {
 
     @Override
     public void onCitaRegistrada(Cita cita, BigDecimal montoCalculado) {
-        logger.info("Cita {} registrada para paciente {}", cita.getNumero(), cita.getDniPaciente());
+        logger.info("[TRAZABILIDAD] Cita {} registrada para paciente {} con monto {} PEN",
+                cita.getNumero(), cita.getDniPaciente(), montoCalculado);
     }
 }
