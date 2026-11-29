@@ -99,4 +99,57 @@ public class CajaPagoService {
         List<MovimientoCaja> movimientos = movimientoCajaRepository.findByNumeroCaja(numeroCaja);
         return CuadreCajaResponseDTO.fromEntities(caja, movimientos);
     }
+
+    @Transactional
+    public PagoComprobanteResponseDTO registrarPagoYComprobante(PagoRequestDTO request) {
+        DeudaPorPagar deuda = deudaRepository.findById(request.getNumeroDeuda())
+                .orElseThrow(() -> new IllegalArgumentException("Deuda no encontrada: " + request.getNumeroDeuda()));
+        if (!"PENDIENTE".equals(deuda.getEstado())) {
+            throw new IllegalArgumentException("La deuda no está pendiente: " + deuda.getEstado());
+        }
+        Serie serie = serieRepository.findById(request.getCodigoSerie())
+                .orElseThrow(() -> new IllegalArgumentException("Serie no encontrada: " + request.getCodigoSerie()));
+        Caja cajaAbierta = cajaRepository.findByCodigoCajeroAndEstado(request.getCodigoCajero(), "ABIERTA")
+                .orElseThrow(() -> new IllegalArgumentException("No hay caja abierta para el cajero: " + request.getCodigoCajero()));
+
+        Pago pago = pagoRepository.save(Pago.builder()
+                .numero(ClinicaConfigSingleton.getInstance().generarNumero("P"))
+                .fecha(LocalDateTime.now())
+                .monto(deuda.getMonto())
+                .medioPago(request.getMedioPago().toUpperCase())
+                .numeroDeuda(deuda.getNumero())
+                .build());
+
+        int correlativo = serie.getNumeroActual() + 1;
+        serie.setNumeroActual(correlativo);
+        serieRepository.save(serie);
+
+        ComprobantePago comprobante = comprobantePagoRepository.save(ComprobantePago.builder()
+                .numero(correlativo)
+                .codigoSerie(serie.getCodigo())
+                .fecha(LocalDateTime.now())
+                .monto(deuda.getMonto())
+                .tipo(serie.getTipoComprobante())
+                .estado("EMITIDO")
+                .numeroDeuda(deuda.getNumero())
+                .codigoCajero(request.getCodigoCajero())
+                .build());
+
+        movimientoCajaRepository.save(MovimientoCaja.builder()
+                .tipo("INGRESO")
+                .monto(deuda.getMonto())
+                .fecha(LocalDateTime.now())
+                .numeroCaja(cajaAbierta.getNumero())
+                .idComprobante(comprobante.getId())
+                .build());
+
+        deuda.setEstado("PAGADA");
+        deudaRepository.save(deuda);
+
+        return PagoComprobanteResponseDTO.builder()
+                .pago(PagoComprobanteResponseDTO.fromPago(pago))
+                .comprobante(ComprobantePagoResponseDTO.fromEntity(comprobante))
+                .deuda(deudaMapper.toResponseDTO(deuda))
+                .build();
+    }
 }
