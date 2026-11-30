@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.OrdenAtencionRequestDTO;
 import isw.clinicabackend.dto.OrdenAtencionResponseDTO;
 import isw.clinicabackend.service.EmergenciaService;
@@ -23,6 +25,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/emergencia")
+@Tag(name = "Emergencia", description = "Órdenes de Atención de Emergencia y Gastos")
 public class EmergenciaController {
 
     private static final Logger logger = LoggerFactory.getLogger(EmergenciaController.class);
@@ -34,6 +37,7 @@ public class EmergenciaController {
     }
 
     @GetMapping("/ordenes")
+    @Operation(summary = "Listar órdenes de atención de emergencia")
     public ResponseEntity<?> listarOrdenes() {
         try {
             List<OrdenAtencionResponseDTO> lista = emergenciaService.listarOrdenes();
@@ -50,6 +54,7 @@ public class EmergenciaController {
     }
 
     @GetMapping("/ordenes/{numero}")
+    @Operation(summary = "Obtener orden de emergencia por número")
     public ResponseEntity<?> obtenerOrden(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(emergenciaService.obtenerOrden(numero));
@@ -64,6 +69,7 @@ public class EmergenciaController {
     }
 
     @GetMapping("/ordenes/paciente/{dni}")
+    @Operation(summary = "Listar órdenes de emergencia por DNI de paciente")
     public ResponseEntity<?> listarPorPaciente(@PathVariable String dni) {
         try {
             List<OrdenAtencionResponseDTO> lista = emergenciaService.listarPorPaciente(dni);
@@ -80,6 +86,7 @@ public class EmergenciaController {
     }
 
     @PostMapping("/ordenes")
+    @Operation(summary = "Registrar orden de atención de emergencia")
     public ResponseEntity<?> registrarOrden(@RequestBody OrdenAtencionRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(emergenciaService.registrarOrden(request));
@@ -94,6 +101,7 @@ public class EmergenciaController {
     }
 
     @PutMapping("/ordenes/{numero}")
+    @Operation(summary = "Actualizar estado de orden de emergencia")
     public ResponseEntity<?> actualizarEstado(@PathVariable String numero, @RequestParam String estado) {
         try {
             return ResponseEntity.ok(emergenciaService.actualizarEstadoOrden(numero, estado));
@@ -108,6 +116,7 @@ public class EmergenciaController {
     }
 
     @PostMapping("/ordenes/{numero}/deuda")
+    @Operation(summary = "Generar deuda por gastos de emergencia")
     public ResponseEntity<?> generarDeuda(@PathVariable String numero, @RequestParam BigDecimal monto) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(emergenciaService.generarDeudaEmergencia(numero, monto));
@@ -122,6 +131,7 @@ public class EmergenciaController {
     }
 
     @DeleteMapping("/ordenes/{numero}")
+    @Operation(summary = "Eliminar orden de atención de emergencia por número")
     public ResponseEntity<?> eliminarOrden(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(emergenciaService.eliminarOrden(numero));

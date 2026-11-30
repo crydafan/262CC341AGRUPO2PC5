@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.CajeroResponseDTO;
 import isw.clinicabackend.dto.SerieRequestDTO;
 import isw.clinicabackend.dto.SerieResponseDTO;
@@ -23,6 +25,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/administracion")
+@Tag(name = "Administración", description = "Series de Comprobantes, Cajeros y Anulación de Comprobantes")
 public class AdministracionController {
 
     private static final Logger logger = LoggerFactory.getLogger(AdministracionController.class);
@@ -34,6 +37,7 @@ public class AdministracionController {
     }
 
     @GetMapping("/series")
+    @Operation(summary = "Listar series de comprobantes")
     public ResponseEntity<?> listarSeries() {
         try {
             List<SerieResponseDTO> lista = administracionService.listarSeries();
@@ -50,6 +54,7 @@ public class AdministracionController {
     }
 
     @GetMapping("/series/{codigo}")
+    @Operation(summary = "Obtener serie por código")
     public ResponseEntity<?> obtenerSerie(@PathVariable String codigo) {
         try {
             return ResponseEntity.ok(administracionService.obtenerSerie(codigo));
@@ -64,6 +69,7 @@ public class AdministracionController {
     }
 
     @PostMapping("/series")
+    @Operation(summary = "Registrar nueva serie de comprobante")
     public ResponseEntity<?> crearSerie(@RequestBody SerieRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(administracionService.crearSerie(request));
@@ -75,6 +81,7 @@ public class AdministracionController {
     }
 
     @PutMapping("/series/{codigo}")
+    @Operation(summary = "Actualizar estado de una serie")
     public ResponseEntity<?> actualizarSerie(@PathVariable String codigo, @RequestParam String estado) {
         try {
             return ResponseEntity.ok(administracionService.actualizarEstadoSerie(codigo, estado));
@@ -89,6 +96,7 @@ public class AdministracionController {
     }
 
     @GetMapping("/cajeros")
+    @Operation(summary = "Listar cajeros registrados")
     public ResponseEntity<?> listarCajeros() {
         try {
             List<CajeroResponseDTO> lista = administracionService.listarCajeros();
@@ -105,6 +113,7 @@ public class AdministracionController {
     }
 
     @PutMapping("/comprobantes/{id}/anular")
+    @Operation(summary = "Anular comprobante de pago")
     public ResponseEntity<?> anularComprobante(@PathVariable Integer id, @RequestParam String motivo) {
         try {
             return ResponseEntity.ok(administracionService.anularComprobante(id, motivo));
@@ -119,6 +128,7 @@ public class AdministracionController {
     }
 
     @DeleteMapping("/series/{codigo}")
+    @Operation(summary = "Eliminar serie de comprobante por código")
     public ResponseEntity<?> eliminarSerie(@PathVariable String codigo) {
         try {
             return ResponseEntity.ok(administracionService.eliminarSerie(codigo));
