@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.DeudaResponseDTO;
 import isw.clinicabackend.service.DeudaService;
 import isw.clinicabackend.util.ErrorResponse;
@@ -19,6 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/deudas")
+@Tag(name = "Deudas", description = "Consulta y actualización de DeudaPorPagar")
 public class DeudaController {
 
     private static final Logger logger = LoggerFactory.getLogger(DeudaController.class);
@@ -30,6 +33,7 @@ public class DeudaController {
     }
 
     @GetMapping
+    @Operation(summary = "Listar todas las deudas registradas")
     public ResponseEntity<?> listarDeudas() {
         try {
             List<DeudaResponseDTO> lista = deudaService.listarDeudas();
@@ -46,6 +50,7 @@ public class DeudaController {
     }
 
     @GetMapping("/{numero}")
+    @Operation(summary = "Obtener detalle de una deuda por número")
     public ResponseEntity<?> obtenerDeuda(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(deudaService.obtenerDeuda(numero));
@@ -60,6 +65,7 @@ public class DeudaController {
     }
 
     @GetMapping("/paciente/{dni}")
+    @Operation(summary = "Listar deudas por DNI de paciente")
     public ResponseEntity<?> listarPorPaciente(@PathVariable String dni) {
         try {
             List<DeudaResponseDTO> lista = deudaService.listarDeudasPorPaciente(dni);
@@ -76,6 +82,7 @@ public class DeudaController {
     }
 
     @PutMapping("/{numero}/estado")
+    @Operation(summary = "Actualizar estado de una deuda")
     public ResponseEntity<?> actualizarEstado(@PathVariable String numero, @RequestParam String estado) {
         try {
             return ResponseEntity.ok(deudaService.actualizarEstadoDeuda(numero, estado));
@@ -90,6 +97,7 @@ public class DeudaController {
     }
 
     @DeleteMapping("/{numero}")
+    @Operation(summary = "Eliminar una deuda por número")
     public ResponseEntity<?> eliminarDeuda(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(deudaService.eliminarDeuda(numero));

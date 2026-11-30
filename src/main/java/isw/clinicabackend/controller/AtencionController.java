@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.RecetaRequestDTO;
 import isw.clinicabackend.dto.RegistroAtencionRequestDTO;
 import isw.clinicabackend.dto.RegistroAtencionResponseDTO;
@@ -21,6 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/atenciones")
+@Tag(name = "Atención Médica y Recetas", description = "Registro de resultado de cita en Historia Clínica y emisión de Receta")
 public class AtencionController {
 
     private static final Logger logger = LoggerFactory.getLogger(AtencionController.class);
@@ -32,6 +35,7 @@ public class AtencionController {
     }
 
     @GetMapping("/registros")
+    @Operation(summary = "Listar registros de atención")
     public ResponseEntity<?> listarRegistros() {
         try {
             List<RegistroAtencionResponseDTO> lista = atencionMedicaService.listarRegistros();
@@ -48,6 +52,7 @@ public class AtencionController {
     }
 
     @GetMapping("/registros/{numero}")
+    @Operation(summary = "Obtener registro de atención por número")
     public ResponseEntity<?> obtenerRegistro(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(atencionMedicaService.obtenerRegistro(numero));
@@ -62,6 +67,7 @@ public class AtencionController {
     }
 
     @PostMapping("/registros")
+    @Operation(summary = "Registrar resultado de cita en la historia clínica")
     public ResponseEntity<?> registrarAtencion(@RequestBody RegistroAtencionRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(atencionMedicaService.registrarAtencion(request));
@@ -76,6 +82,7 @@ public class AtencionController {
     }
 
     @PostMapping("/recetas")
+    @Operation(summary = "Emitir receta médica con su detalle de medicamentos")
     public ResponseEntity<?> emitirReceta(@RequestBody RecetaRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(atencionMedicaService.emitirReceta(request));
@@ -90,6 +97,7 @@ public class AtencionController {
     }
 
     @GetMapping("/recetas/cita/{numeroCita}")
+    @Operation(summary = "Obtener receta asociada a una cita")
     public ResponseEntity<?> obtenerReceta(@PathVariable String numeroCita) {
         try {
             return ResponseEntity.ok(atencionMedicaService.obtenerRecetaPorCita(numeroCita));
@@ -104,6 +112,7 @@ public class AtencionController {
     }
 
     @DeleteMapping("/registros/{numero}")
+    @Operation(summary = "Eliminar registro de atención por número")
     public ResponseEntity<?> eliminarRegistro(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(atencionMedicaService.eliminarRegistro(numero));
@@ -118,6 +127,7 @@ public class AtencionController {
     }
 
     @DeleteMapping("/recetas/{numero}")
+    @Operation(summary = "Eliminar receta médica y su detalle por número")
     public ResponseEntity<?> eliminarReceta(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(atencionMedicaService.eliminarReceta(numero));

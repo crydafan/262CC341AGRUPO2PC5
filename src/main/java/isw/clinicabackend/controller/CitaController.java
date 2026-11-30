@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.CitaRequestDTO;
 import isw.clinicabackend.dto.CitaResponseDTO;
 import isw.clinicabackend.dto.CitaUpdateDTO;
@@ -24,6 +26,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/citas")
+@Tag(name = "Citas", description = "Registro de Cita y Generación de Deuda")
 public class CitaController {
 
     private static final Logger logger = LoggerFactory.getLogger(CitaController.class);
@@ -41,6 +44,7 @@ public class CitaController {
     }
 
     @GetMapping
+    @Operation(summary = "Listar todas las citas registradas")
     public ResponseEntity<?> listarCitas() {
         try {
             List<CitaResponseDTO> lista = citaConsultaService.listarCitas();
@@ -57,6 +61,7 @@ public class CitaController {
     }
 
     @GetMapping("/{numero}")
+    @Operation(summary = "Obtener detalle de una cita por número")
     public ResponseEntity<?> obtenerCita(@PathVariable String numero) {
         try {
             return citaView.renderDetalle(citaConsultaService.obtenerCita(numero));
@@ -71,6 +76,7 @@ public class CitaController {
     }
 
     @GetMapping("/paciente/{dni}")
+    @Operation(summary = "Listar citas por DNI de paciente")
     public ResponseEntity<?> listarPorPaciente(@PathVariable String dni) {
         try {
             List<CitaResponseDTO> lista = citaConsultaService.listarCitasPorPaciente(dni);
@@ -87,6 +93,7 @@ public class CitaController {
     }
 
     @PostMapping
+    @Operation(summary = "Registrar una nueva cita y generar su deuda por pagar")
     public ResponseEntity<?> registrarCita(@RequestBody CitaRequestDTO request) {
         try {
             return citaView.renderRegistro(citaGestionService.registrarCita(request));
@@ -101,6 +108,7 @@ public class CitaController {
     }
 
     @PutMapping("/{numero}")
+    @Operation(summary = "Actualizar estado o fecha de una cita existente")
     public ResponseEntity<?> actualizarCita(@PathVariable String numero, @RequestBody CitaUpdateDTO update) {
         try {
             return citaView.renderDetalle(citaGestionService.actualizarCita(numero, update));
@@ -115,6 +123,7 @@ public class CitaController {
     }
 
     @DeleteMapping("/{numero}")
+    @Operation(summary = "Eliminar una cita por número")
     public ResponseEntity<?> eliminarCita(@PathVariable String numero) {
         try {
             return citaView.renderDetalle(citaGestionService.eliminarCita(numero));
