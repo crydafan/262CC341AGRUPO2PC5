@@ -103,4 +103,13 @@ public class EmergenciaService {
                 .build();
         return deudaMapper.toResponseDTO(deudaRepository.save(deuda));
     }
+
+    @Transactional
+    public OrdenAtencionResponseDTO eliminarOrden(String numero) {
+        OrdenAtencion orden = ordenAtencionRepository.findById(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Orden de atención no encontrada: " + numero));
+        OrdenAtencionResponseDTO respuesta = OrdenAtencionResponseDTO.fromEntity(orden);
+        ordenAtencionRepository.deleteById(numero);
+        return respuesta;
+    }
 }

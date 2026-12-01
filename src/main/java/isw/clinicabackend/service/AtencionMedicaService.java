@@ -104,4 +104,24 @@ public class AtencionMedicaService {
         List<DetalleReceta> detalles = detalleRecetaRepository.findByNumeroReceta(receta.getNumero());
         return RecetaResponseDTO.fromEntities(receta, detalles);
     }
+
+    @Transactional
+    public RegistroAtencionResponseDTO eliminarRegistro(String numero) {
+        RegistroAtencion registro = registroAtencionRepository.findById(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Registro de atención no encontrado: " + numero));
+        RegistroAtencionResponseDTO respuesta = RegistroAtencionResponseDTO.fromEntity(registro);
+        registroAtencionRepository.deleteById(numero);
+        return respuesta;
+    }
+
+    @Transactional
+    public RecetaResponseDTO eliminarReceta(String numero) {
+        Receta receta = recetaRepository.findById(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Receta no encontrada: " + numero));
+        List<DetalleReceta> detalles = detalleRecetaRepository.findByNumeroReceta(numero);
+        RecetaResponseDTO respuesta = RecetaResponseDTO.fromEntities(receta, detalles);
+        detalleRecetaRepository.deleteAll(detalles);
+        recetaRepository.deleteById(numero);
+        return respuesta;
+    }
 }
