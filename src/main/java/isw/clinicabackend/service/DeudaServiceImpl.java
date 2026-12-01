@@ -51,7 +51,12 @@ public class DeudaServiceImpl implements DeudaService {
     }
 
     @Override
+    @Transactional
     public DeudaResponseDTO eliminarDeuda(String numero) {
-        throw new UnsupportedOperationException("Pendiente");
+        DeudaPorPagar deuda = deudaRepository.findById(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Deuda no encontrada: " + numero));
+        DeudaResponseDTO respuesta = deudaMapper.toResponseDTO(deuda);
+        deudaRepository.deleteById(numero);
+        return respuesta;
     }
 }

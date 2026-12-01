@@ -145,7 +145,12 @@ public class CitaServiceImpl implements CitaConsultaService, CitaGestionService 
     }
 
     @Override
+    @Transactional
     public CitaResponseDTO eliminarCita(String numero) {
-        throw new UnsupportedOperationException("Pendiente");
+        Cita cita = citaRepository.findById(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Cita no encontrada: " + numero));
+        CitaResponseDTO respuesta = citaMapper.toResponseDTO(cita, null);
+        citaRepository.deleteById(numero);
+        return respuesta;
     }
 }
