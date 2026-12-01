@@ -103,4 +103,13 @@ public class FarmaciaService {
 
         return OrdenEntregaResponseDTO.fromEntity(orden, deudaMapper.toResponseDTO(deuda));
     }
+
+    @Transactional
+    public OrdenEntregaResponseDTO eliminarOrdenEntrega(String numero) {
+        OrdenEntregaMedicamento orden = ordenEntregaRepository.findById(numero)
+                .orElseThrow(() -> new IllegalArgumentException("Orden de entrega no encontrada: " + numero));
+        OrdenEntregaResponseDTO respuesta = OrdenEntregaResponseDTO.fromEntity(orden, null);
+        ordenEntregaRepository.deleteById(numero);
+        return respuesta;
+    }
 }

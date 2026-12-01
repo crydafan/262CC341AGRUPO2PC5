@@ -71,4 +71,13 @@ public class AdministracionService {
         comp.setMotivoAnulacion(motivo);
         return ComprobantePagoResponseDTO.fromEntity(comprobantePagoRepository.save(comp));
     }
+
+    @Transactional
+    public SerieResponseDTO eliminarSerie(String codigo) {
+        Serie serie = serieRepository.findById(codigo)
+                .orElseThrow(() -> new IllegalArgumentException("Serie no encontrada: " + codigo));
+        SerieResponseDTO respuesta = SerieResponseDTO.fromEntity(serie);
+        serieRepository.deleteById(codigo);
+        return respuesta;
+    }
 }
