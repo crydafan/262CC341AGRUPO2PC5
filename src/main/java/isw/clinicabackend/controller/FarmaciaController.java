@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.EntregaMedicamentoRequestDTO;
 import isw.clinicabackend.dto.MedicamentoResponseDTO;
 import isw.clinicabackend.dto.OrdenEntregaResponseDTO;
@@ -21,6 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/farmacia")
+@Tag(name = "Farmacia", description = "Catálogo de Medicamentos y Orden de Entrega con Deuda")
 public class FarmaciaController {
 
     private static final Logger logger = LoggerFactory.getLogger(FarmaciaController.class);
@@ -32,6 +35,7 @@ public class FarmaciaController {
     }
 
     @GetMapping("/medicamentos")
+    @Operation(summary = "Listar medicamentos y stock disponible")
     public ResponseEntity<?> listarMedicamentos() {
         try {
             List<MedicamentoResponseDTO> lista = farmaciaService.listarMedicamentos();
@@ -48,6 +52,7 @@ public class FarmaciaController {
     }
 
     @GetMapping("/medicamentos/{codigo}")
+    @Operation(summary = "Obtener medicamento por código")
     public ResponseEntity<?> obtenerMedicamento(@PathVariable String codigo) {
         try {
             return ResponseEntity.ok(farmaciaService.obtenerMedicamento(codigo));
@@ -62,6 +67,7 @@ public class FarmaciaController {
     }
 
     @GetMapping("/ordenes-entrega")
+    @Operation(summary = "Listar órdenes de entrega de medicamentos")
     public ResponseEntity<?> listarOrdenesEntrega() {
         try {
             List<OrdenEntregaResponseDTO> lista = farmaciaService.listarOrdenesEntrega();
@@ -78,6 +84,7 @@ public class FarmaciaController {
     }
 
     @PostMapping("/ordenes-entrega")
+    @Operation(summary = "Registrar entrega de medicamentos y generar deuda")
     public ResponseEntity<?> registrarEntrega(@RequestBody EntregaMedicamentoRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(farmaciaService.registrarEntregaMedicamento(request));
@@ -92,6 +99,7 @@ public class FarmaciaController {
     }
 
     @DeleteMapping("/ordenes-entrega/{numero}")
+    @Operation(summary = "Eliminar orden de entrega de medicamentos por número")
     public ResponseEntity<?> eliminarOrdenEntrega(@PathVariable String numero) {
         try {
             return ResponseEntity.ok(farmaciaService.eliminarOrdenEntrega(numero));

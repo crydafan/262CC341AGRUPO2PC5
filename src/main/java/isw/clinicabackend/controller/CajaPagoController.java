@@ -1,5 +1,7 @@
 package isw.clinicabackend.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import isw.clinicabackend.dto.AperturaCajaRequestDTO;
 import isw.clinicabackend.dto.CajaResponseDTO;
 import isw.clinicabackend.dto.PagoRequestDTO;
@@ -21,6 +23,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/caja")
+@Tag(name = "Caja y Pagos", description = "Apertura, Cuadre, Cierre de Caja y Pago con Comprobante")
 public class CajaPagoController {
 
     private static final Logger logger = LoggerFactory.getLogger(CajaPagoController.class);
@@ -32,6 +35,7 @@ public class CajaPagoController {
     }
 
     @GetMapping("/cajas")
+    @Operation(summary = "Listar cajas registradas")
     public ResponseEntity<?> listarCajas() {
         try {
             List<CajaResponseDTO> lista = cajaPagoService.listarCajas();
@@ -48,6 +52,7 @@ public class CajaPagoController {
     }
 
     @GetMapping("/cajas/{numero}")
+    @Operation(summary = "Obtener detalle de una caja por número")
     public ResponseEntity<?> obtenerCaja(@PathVariable Integer numero) {
         try {
             return ResponseEntity.ok(cajaPagoService.obtenerCaja(numero));
@@ -62,6 +67,7 @@ public class CajaPagoController {
     }
 
     @PostMapping("/cajas/apertura")
+    @Operation(summary = "Abrir caja para un cajero")
     public ResponseEntity<?> abrirCaja(@RequestBody AperturaCajaRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(cajaPagoService.abrirCaja(request));
@@ -76,6 +82,7 @@ public class CajaPagoController {
     }
 
     @GetMapping("/cajas/{numero}/cuadre")
+    @Operation(summary = "Consultar cuadre y movimientos de caja")
     public ResponseEntity<?> cuadreCaja(@PathVariable Integer numero) {
         try {
             return ResponseEntity.ok(cajaPagoService.cuadreCaja(numero));
@@ -90,6 +97,7 @@ public class CajaPagoController {
     }
 
     @PutMapping("/cajas/{numero}/cierre")
+    @Operation(summary = "Cerrar caja y calcular monto final")
     public ResponseEntity<?> cerrarCaja(@PathVariable Integer numero) {
         try {
             return ResponseEntity.ok(cajaPagoService.cerrarCaja(numero));
@@ -104,6 +112,7 @@ public class CajaPagoController {
     }
 
     @PostMapping("/pagos")
+    @Operation(summary = "Registrar pago de deuda y emitir comprobante")
     public ResponseEntity<?> registrarPago(@RequestBody PagoRequestDTO request) {
         try {
             return ResponseEntity.status(HttpStatus.CREATED).body(cajaPagoService.registrarPagoYComprobante(request));
